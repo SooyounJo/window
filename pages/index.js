@@ -123,7 +123,7 @@ export default function Display() {
                 <label htmlFor="near">가까운 정도 <output id="oN" /></label>
                 <input id="near" type="range" min="0" max="1" step="0.01" defaultValue="0" />
               </div>
-              <div className="row" style={{ marginTop: 14 }}><button id="bCam2" aria-pressed="false">카메라 거리 감지 켜기</button></div>
+              <div className="row" style={{ marginTop: 14 }}><button id="bCam2" aria-pressed="true">카메라 끄고 레바로 조절</button></div>
               <div id="camBox" className="cam" hidden>
                 <div className="camv"><video id="camV" muted playsInline aria-label="카메라 미리보기" /><canvas id="camO" aria-hidden="true" /></div>
                 <dl className="camr"><dt>얼굴 크기</dt><dd id="oRaw">–</dd><dt>거리 값</dt><dd id="oCam">–</dd></dl>

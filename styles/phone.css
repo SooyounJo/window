@@ -1,0 +1,191 @@
+/* ================= 모바일 (/mobile) · One UI 잠금화면 =================
+   Figma 2484:14432 의 451×978 화면을 그대로 그리고, 화면 크기에 맞춰 통째로 축소 */
+.ou-fit{position:fixed;inset:0;display:grid;place-items:center;background:#000;overflow:hidden;
+  touch-action:none;user-select:none;-webkit-user-select:none}
+.ou-fit.full{place-items:start center}
+.ou-box{position:relative}
+.ou{position:absolute;left:0;top:0;width:451px;transform-origin:0 0;border-radius:40px;overflow:hidden;color:#fff;
+  font-family:"Pretendard Variable",Pretendard,"IBM Plex Sans KR",system-ui,sans-serif;
+  font-feature-settings:"lnum" 1,"pnum" 1;-webkit-tap-highlight-color:transparent}
+.ou-fit.full .ou{border-radius:0}
+.ou p{margin:0}
+.ou button{all:unset;box-sizing:border-box;cursor:pointer}
+.ou button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.ou img{display:block;-webkit-user-drag:none}
+.ou-bg,.ou-fill{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.ou-lock{position:absolute;inset:0;transition:opacity .3s}
+.ou-lock.hide{opacity:0;pointer-events:none}
+
+/* 상태 표시줄 */
+.ou-sb{display:flex;align-items:center;gap:6px;height:51px;padding:0 24px}
+.ou-sb-hit{position:relative;cursor:pointer}
+.ou-sb-t{font-weight:700;font-size:15px;line-height:12px;letter-spacing:.15px;color:rgba(255,255,255,.8);white-space:nowrap}
+.ou-sb-apps{display:flex;gap:6px}
+.ou-sb-apps img{width:19px;height:19px}
+.ou .ou-live{display:flex;align-items:center;gap:4px;padding:4px 8px 4px 4px;border-radius:10px;background:#0fcf6e;
+  font-weight:600;font-size:10px;line-height:12px;letter-spacing:.1px;font-variant-numeric:tabular-nums}
+.ou-live img{width:12px;height:12px}
+.ou-sb-sp{flex:1}
+.ou-sb-ic{display:flex;gap:4px;align-items:center}
+.ou-sb-ic img{width:18px;height:18px}
+.ou-sb-ic .ou-bat{width:24.2px;height:16.5px}
+.ou-lockic{position:absolute;left:calc(50% + .5px);top:51px;width:24px;height:24px;transform:translateX(-50%)}
+
+/* 날짜 · 시계 · 위젯 */
+.ou-head{position:absolute;left:20px;top:133px;width:412px;display:flex;flex-direction:column;align-items:center;gap:30px}
+.ou-clock{display:flex;flex-direction:column;align-items:center}
+.ou .ou-date{display:flex;align-items:center;gap:10px;margin-bottom:26px;font-size:24px;line-height:20px;white-space:nowrap}
+.ou-wx{width:19px;height:19px}
+.ou .ou-hh{font-size:112px;line-height:82px;font-weight:300;letter-spacing:-1px;text-align:center}
+.ou .ou-hh+.ou-hh{margin-top:12px}
+.ou-widgets{display:flex;gap:16px}
+.ou-wg{width:138px;height:62px;border-radius:20px;display:flex;gap:10px;align-items:center;justify-content:center;
+  background:rgba(23,23,26,.3);backdrop-filter:blur(6px)}
+.ou-arc{position:relative;width:50px;height:48px;overflow:hidden}
+.ou-arc-a{position:absolute;left:0;top:0;width:100%;height:70.83%}
+.ou-arc-i{position:absolute;left:50%;top:22.92%;width:20px;height:20px;transform:translateX(-50%)}
+.ou-arc b{position:absolute;left:0;right:0;bottom:0;text-align:center;font-weight:600;font-size:12px;line-height:12px;color:rgba(255,255,255,.8)}
+.ou-wg-act{padding:0 14px 0 10px}
+.ou-act{flex:none;width:48px;height:48px}
+.ou-act-rows{flex:1;display:flex;flex-direction:column;gap:2px}
+.ou-act-rows span{display:flex;align-items:center;gap:4px;font-weight:600;font-size:10px;color:rgba(255,255,255,.86)}
+.ou-act-rows i{display:flex;padding:2px;border-radius:12px;background:rgba(255,255,255,.3)}
+.ou-act-rows img{width:10px;height:10px}
+
+/* 알림 카드 */
+.ou-cards{position:absolute;left:14px;top:477px;width:378px;display:flex;flex-direction:column;align-items:center;gap:6px;overflow:hidden}
+.ou .ou-cards .ou-card{width:100%}
+.ou .ou-card{flex:none;display:flex;gap:10px;align-items:center;width:415px;height:86px;padding:15px 20px 15px 16px;border-radius:50px;overflow:hidden;
+  background:rgba(23,23,26,.6);backdrop-filter:blur(12px)}
+.ou-card.fresh{animation:ouIn .45s cubic-bezier(.2,.9,.3,1.15) backwards}
+.ou-card-tx{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center}
+.ou-card-hd{display:flex;gap:8px;align-items:flex-end;white-space:nowrap}
+.ou-card-hd b{font-weight:600;font-size:15px;color:#efeef2}
+.ou-card-hd em{font-style:normal;font-size:12px;color:#d5d5d5}
+.ou-card-bd{font-size:14px;line-height:1.3;color:#cfcccf;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.ou-card-n{flex:none;width:22px;text-align:center;font-size:18px;opacity:.8}
+.ou-card-ar{flex:none;width:16px;height:16px;opacity:.8}
+.ou .ou-card-grad{background:linear-gradient(90deg,rgba(102,161,243,.4),rgba(34,201,166,.4))}
+.ou .ou-card-plain{background:rgba(23,23,26,.3)}
+.ou-more{flex:none;display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:35px;
+  background:rgba(23,23,26,.6);backdrop-filter:blur(12px)}
+.ou-more-n{min-width:32px;height:24px;padding:0 6px;border-radius:36px;display:grid;place-items:center;background:#fff;color:#000;font-weight:600;font-size:13px}
+
+/* 앱 아이콘 (font-size = 아이콘 지름) */
+.ou-ic{position:relative;flex:none;display:block;border-radius:50%;overflow:hidden}
+.ou-ic-g{position:absolute;left:50%;top:50%;width:53.6%;height:53.6%;transform:translate(-50%,-50%)}
+.ou-ic-svg{display:grid;place-items:center;color:#fff}
+.ou-ic-svg svg{width:100%;height:100%}
+.ou-ic-android{background:#d5d5d5}
+.ou-app-msg{background:linear-gradient(#5aa9ff,#2f6ef2)}
+.ou-app-call{background:#0fcf6e}
+.ou-app-cal{background:linear-gradient(#ff7a6b,#f0443a)}
+.ou-app-insta{background:radial-gradient(circle at 30% 107%,#fdf497 0%,#fd5949 45%,#d6249f 60%,#285aeb 90%)}
+.ou-app-insta::after{content:"";position:absolute;inset:.27em;border:.055em solid #fff;border-radius:.13em}
+.ou-app-insta::before{content:"";position:absolute;left:50%;top:50%;width:.22em;height:.22em;margin:-.11em;border:.055em solid #fff;border-radius:50%;box-sizing:border-box}
+.ou-app-fb{background:linear-gradient(#18acfe,#0163e0)}
+.ou-app-fb::after{content:"f";position:absolute;inset:0;text-align:center;font:700 .66em/1.75 Arial,sans-serif;color:#fff}
+.ou-app-chrome{background:conic-gradient(from -60deg,#ea4335 0 120deg,#fbbc05 0 240deg,#34a853 0)}
+.ou-app-chrome::after{content:"";position:absolute;inset:30%;border-radius:50%;background:#4285f4;box-shadow:0 0 0 .05em #fff}
+.ou-app-naver{background:#03c75a}
+.ou-app-naver::after{content:"N";position:absolute;inset:0;display:grid;place-items:center;font:800 .42em Arial,sans-serif;color:#fff}
+
+/* 잠금 해제 안내 · 바로가기 · Now Bar */
+.ou .ou-swipe{position:absolute;left:0;right:0;bottom:125px;text-align:center;font-size:16px;line-height:19px}
+.ou-short{position:absolute;left:31px;bottom:34px;width:389px;display:flex;gap:14px;align-items:center}
+.ou-rail{position:absolute;z-index:8;right:12px;top:248px;display:flex;flex-direction:column;gap:8px}
+.ou .ou-rail button{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;color:#fff;
+  background:rgba(23,23,26,.45);border:.25px solid rgba(255,255,255,.28);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.ou .ou-rail button[aria-pressed=true]{background:#fff;color:#17171a}
+.ou-sc{flex:none;width:47px;height:47px;border-radius:61px;display:grid;place-items:center;border:.25px solid rgba(55,55,55,.3);
+  background:rgba(55,55,55,.3);backdrop-filter:blur(6px)}
+.ou-sc img{width:30px;height:30px}
+.ou-sc .ou-cam{width:22.5px;height:18.4px}
+.ou-now{flex:1;min-width:0;height:64px;display:flex;gap:14px;align-items:center;padding:12px 18px 12px 12px;border-radius:53px;
+  border:.25px solid rgba(55,55,55,.3);background:rgba(23,23,26,.3);backdrop-filter:blur(12px);transition:background .4s}
+.ou-now.call{background:rgba(15,207,110,.25)}
+.ou-now.cal{background:rgba(122,92,255,.25)}
+.ou-now-ic{flex:none;width:40px;height:40px}
+.ou-now-img{width:40px;height:40px;border-radius:20px;object-fit:cover}
+.ou-now-g{width:40px;height:40px;border-radius:20px;display:grid;place-items:center;color:#fff}
+.ou-now-g.call{background:#0fcf6e}
+.ou-now-g.cal{background:#7a5cff}
+.ou-now-tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px;white-space:nowrap}
+.ou-now-tx b{font-weight:600;font-size:16px;line-height:14px;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums}
+.ou-now-tx span{font-weight:500;font-size:12px;line-height:14px;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums}
+.ou-now-end{flex:none;width:24px;height:24px}
+
+/* 수신 전화 */
+.ou-call{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;animation:ouFade .35s backwards;
+  background:rgba(0,0,0,.35);backdrop-filter:blur(25px)}
+.ou-call .ou-sb{align-self:stretch}
+.ou-call-who{margin-top:110px;text-align:center}
+.ou .ou-call-sub{font-size:18px;color:rgba(255,255,255,.75)}
+.ou .ou-call-name{margin-top:10px;font-size:44px;font-weight:600;line-height:1.1}
+.ou .ou-call-num{margin-top:10px;font-size:17px;color:rgba(255,255,255,.75)}
+.ou-call-av{margin-top:90px;width:132px;height:132px;border-radius:50%;display:grid;place-items:center;font-size:52px;font-weight:600;
+  background:linear-gradient(135deg,#66a1f3,#22c9a6);animation:ouPulse 1.6s ease-out infinite}
+.ou-call-btns{position:absolute;left:70px;right:70px;bottom:120px;display:flex;justify-content:space-between}
+.ou-call-btns>span{display:flex;flex-direction:column;align-items:center;gap:12px;font-size:15px;color:rgba(255,255,255,.85)}
+.ou .ou-cb{width:76px;height:76px;border-radius:50%;display:grid;place-items:center;color:#fff}
+.ou .ou-cb.no{background:#ff4d4f}
+.ou-cb.no svg{transform:rotate(135deg)}
+.ou .ou-cb.yes{background:#0fcf6e;animation:ouRing 1.3s ease-in-out infinite}
+
+/* 통화 종료 대화상자 (Figma Dialog blurred) */
+.ou-dlg-dim{position:absolute;inset:0;background:rgba(0,0,0,.2);animation:ouFade .25s backwards}
+.ou-dlg-wrap{position:absolute;left:18px;right:18px;bottom:0;display:flex;flex-direction:column;gap:10px}
+.ou-dlg{display:flex;flex-direction:column;gap:20px;padding:20px;border-radius:28px;animation:ouUp .3s cubic-bezier(.2,.9,.3,1) backwards;
+  background:rgba(23,23,26,.6);backdrop-filter:blur(24px)}
+.ou .ou-dlg-ti{padding:8px 0 0;font-weight:600;font-size:20px}
+.ou .ou-dlg-bd{margin-top:-10px;font-size:14px}
+.ou-dlg-btns{display:flex;align-items:center}
+.ou .ou-dlg-btns button{flex:1;text-align:center;font-weight:700;font-size:20px;padding:4px 0}
+.ou-dlg-line{flex:none;width:2px;height:34px}
+.ou-nav{display:block;flex:none;align-self:center;width:144px;height:4px;margin:10px 0;border-radius:2px;background:rgba(255,255,255,.6)}
+
+/* 알림 패널 (Figma Notifications) */
+.ou-panel{position:absolute;inset:0;display:flex;flex-direction:column;gap:10px;padding:18px 18px 0;overflow:hidden;
+  opacity:0;transform:translateY(-6%);pointer-events:none;transition:opacity .3s,transform .35s cubic-bezier(.2,.9,.3,1)}
+.ou-panel.open{opacity:1;transform:none;pointer-events:auto}
+.ou .ou-panel>*{position:relative}
+.ou .ou-panel>.ou-pn-bg{position:absolute;inset:-60px;width:calc(100% + 120px);height:calc(100% + 120px);object-fit:cover;filter:blur(25px);pointer-events:none}
+.ou .ou-panel>.ou-pn-dim{position:absolute;inset:0;background:rgba(23,23,26,.3);pointer-events:none}
+.ou-lock.under{opacity:0;pointer-events:none}
+.ou-panel .ou-card,.ou-panel .ou-live-card{backdrop-filter:none}
+.ou-panel .ou-sb{flex:none;height:44px;padding:0 10px}
+.ou-pn-top{flex:none;display:flex;align-items:center;height:36px;padding:0 10px}
+.ou-pn-time{font-weight:700;font-size:26px;letter-spacing:.26px;line-height:1}
+.ou-pn-date{margin-left:14px;font-weight:500;font-size:18px;letter-spacing:.18px;line-height:1;padding-top:3px}
+.ou .ou-pn-btn{margin-left:auto;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.12);transition:background .2s}
+.ou .ou-pn-btn.on{background:#fff;color:#17171a}
+.ou .ou-pn-label{padding:10px;font-size:14px}
+.ou-media{position:relative;flex:none;width:408px;height:180px;padding:14px 29px;border-radius:36px;overflow:hidden}
+.ou-media-in{position:relative;height:152px;display:flex;flex-direction:column;justify-content:space-between;align-items:center}
+.ou-media-hd{width:100%;display:flex;justify-content:space-between;align-items:center;font-size:12px;letter-spacing:.24px}
+.ou-media-hd>span{display:flex;align-items:center;gap:6px}
+.ou-media-hd img{width:14px;height:14px}
+.ou-media-hd .ou-media-out{gap:4px;padding:4px 6px;border-radius:31px;background:rgba(0,0,0,.2);font-size:10px}
+.ou-media-ti{width:100%;display:flex;flex-direction:column;gap:2px}
+.ou-media-ti b{font-weight:500;font-size:14px;letter-spacing:.28px}
+.ou-media-ti span{font-size:12px;color:rgba(255,255,255,.75)}
+.ou-media-pg{width:100%;display:flex;flex-direction:column;align-items:center;gap:3px}
+.ou-media-pg img{width:356px;height:19.5px}
+.ou-media-pg span{width:100%;display:flex;justify-content:space-between;font-size:10px;color:rgba(255,255,255,.75)}
+.ou-media-pg i{font-style:normal}
+.ou-media-ctl{display:flex;gap:30px}
+.ou-media-ctl img{width:24px;height:24px}
+.ou-media-ctl .flip{transform:scaleX(-1)}
+.ou-live-card{flex:none;display:flex;gap:15px;align-items:center;width:415px;height:86px;padding:0 16px;border-radius:50px;
+  background-image:linear-gradient(-89.72deg,rgba(23,23,26,.3) 31%,#000 118.44%);backdrop-filter:blur(12px)}
+.ou-lc-tx{flex:1;min-width:0;height:46px;display:flex;flex-direction:column;justify-content:space-between}
+.ou-lc-tx b{font-weight:600;font-size:20px;line-height:1.1;color:#efeef2}
+.ou-lc-tx span{font-size:14px;color:#cfcccf;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ou .ou-pn-clear{align-self:flex-end;margin-right:6px;padding:6px 14px;border-radius:20px;background:rgba(23,23,26,.4);font-size:14px;font-weight:600}
+.ou-panel .ou-nav{margin-top:auto}
+
+@keyframes ouIn{from{opacity:0;transform:translateY(24px) scale(.96)}}
+@keyframes ouFade{from{opacity:0}}
+@keyframes ouUp{from{transform:translateY(120%)}}
+@keyframes ouPulse{0%{box-shadow:0 0 0 0 rgba(255,255,255,.35)}100%{box-shadow:0 0 0 36px rgba(255,255,255,0)}}
+@keyframes ouRing{50%{transform:scale(1.08)}}
